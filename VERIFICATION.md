@@ -23,9 +23,11 @@
 
 ## Lean verification
 
-**[Theorem A](LpCoarse.lean#L60) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
+**[Theorem A](LpCoarse.lean#L63) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
 
-[Theorem B(i)](LpCoarse.lean#L44) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. The function-space targets in Theorem B(ii) and the direct sums in Theorem C have written proofs.
+[Theorem B(i)](LpCoarse.lean#L47) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. [Theorem B(ii)](LpCoarse/FunctionBound.lean#L96) covers $L_q[0,1]$ for $1\le q<p$ with [sharpness](LpCoarse/FunctionSharpness.lean#L77).
+
+[Theorem C](LpCoarse/DirectSum.lean#L73) rules out coarse and uniform embeddings into the product with the maximum metric. The [sharp bound with a Hilbert summand](LpCoarse/HilbertSum.lean#L100) uses the $q$-sum norm. The distinction matters because equivalent norms preserve embeddability but can change the optimal constant.
 
 [Paper-to-Lean guide](LEAN.md) · [Axiom audit](Audit.lean)
 

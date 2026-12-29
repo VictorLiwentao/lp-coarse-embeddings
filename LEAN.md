@@ -1,10 +1,12 @@
 # Lean 4 companion to the sign-array argument
 
-**[Theorem A](LpCoarse.lean#L60) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
+**[Theorem A](LpCoarse.lean#L63) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
 
-[Theorem B(i)](LpCoarse.lean#L44) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. The function-space targets in Theorem B(ii) and the direct sums in Theorem C have written proofs.
+[Theorem B(i)](LpCoarse.lean#L47) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. [Theorem B(ii)](LpCoarse/FunctionBound.lean#L96) covers $L_q[0,1]$ for $1\le q<p$ with [sharpness](LpCoarse/FunctionSharpness.lean#L77).
 
-The exponent in Lean is an extended nonnegative real. Since the real value of infinity is zero in mathlib, the strict inequality on the real value enforces finiteness. See [sharpness on the mixed space](LpCoarse.lean#L81) and [on the interval](LpCoarse/Sharpness.lean#L100).
+[Theorem C](LpCoarse/DirectSum.lean#L73) rules out coarse and uniform embeddings into the product with the maximum metric. The [sharp bound with a Hilbert summand](LpCoarse/HilbertSum.lean#L100) uses the $q$-sum norm. The distinction matters because equivalent norms preserve embeddability but can change the optimal constant.
+
+The exponent in Lean is an extended nonnegative real. Since the real value of infinity is zero in mathlib, the strict inequality on the real value enforces finiteness. See [sharpness on the mixed space](LpCoarse.lean#L84) and [on the interval](LpCoarse/Sharpness.lean#L100).
 
 ## Build and inspect
 
@@ -37,11 +39,22 @@ All names below are in the `LpCoarse` namespace.
 
 ## How the three inputs are obtained
 
-The [conditional reduction](LpCoarse.lean#L31) isolates each step. All three inputs are constructed in the proof of [Theorem A](LpCoarse.lean#L60).
+The [conditional reduction](LpCoarse.lean#L34) isolates each step. All three inputs are constructed in the proof of [Theorem A](LpCoarse.lean#L63).
 
 1. **The signed model.** [Hats](LpCoarse/Hats.lean) and [one annulus](LpCoarse/Layer.lean) interpolate coordinate vectors and translated kernel samples on a common mesh. [Dyadic scales](LpCoarse/Dyadic.lean) and [summation](LpCoarse/ScaleSum.lean) give relative error at every distance. [Hölder's inequality](LpCoarse/SequenceModel.lean) controls the lift to sequences. The [symmetric cross form](LpCoarse/SignedApproximation.lean#L83) produces the signed approximation for every $q>2$.
 2. **Centers for every prefix.** [A diagonal limit](LpCoarse/CenterLimit.lean) is chosen simultaneously for all previous widths and signs at each stage of the [backward construction](LpCoarse/CenterTower.lean). The widths are part of the state. [Replacing a column](LpCoarse/CenterGeometry.lean) gives uniform increments. [Swapping independent columns](LpCoarse/CenterMeans.lean) and [integrating the suffix](LpCoarse/CenterSuffix.lean) identify the finite averages. The [projection estimate](LpCoarse/CenterConditional.lean) and [assembly](LpCoarse/CenterConstruction.lean#L81) give the required estimates before the final widths are selected.
 3. **The source isometry.** [Gaussian rows](LpCoarse/GaussianRows.lean) give a real linear isometry from each Hilbert row into a function space. An independent geometric row index joins them with the correct weights. A [measure-preserving map](LpCoarse/MixedIsometry.lean#L178) realizes that law on the unit interval. Pullback preserves the norm. This realizes the same row construction as Section 1 without a choice of explicit interval endpoints.
+
+## Theorems B(ii) and C
+
+| Claim | Mixed source | Interval source |
+| --- | --- | --- |
+| Function target, $1\le q<p$ | [Bound](LpCoarse/FunctionBound.lean#L88) · [Sharpness](LpCoarse/FunctionSharpness.lean#L88) | [Bound](LpCoarse/FunctionBound.lean#L96) · [Sharpness](LpCoarse/FunctionSharpness.lean#L77) |
+| Product with the maximum metric | [Nonembedding](LpCoarse/DirectSum.lean#L34) | [Nonembedding](LpCoarse/DirectSum.lean#L73) |
+| Special case $\ell_p\times\ell_2$ | [Nonembedding](LpCoarse/DirectHilbert.lean#L40) | [Nonembedding](LpCoarse/DirectHilbert.lean#L44) |
+| Hilbert summand in the $q$-sum norm | [Bound](LpCoarse/HilbertSum.lean#L44) · [Sharpness](LpCoarse/HilbertSharpness.lean#L42) | [Bound](LpCoarse/HilbertSum.lean#L100) · [Sharpness](LpCoarse/HilbertSharpness.lean#L57) |
+
+The [common test](LpCoarse/CommonObstruction.lean#L35) uses the same sign pairs in both components. For the sharp assertion, [Gaussian vectors](LpCoarse/GaussianKernel.lean#L77) represent each finite Gaussian kernel by a Gram matrix. Applying the signed estimate after the [polynomial approximation](LpCoarse/GaussianWalsh.lean) supplies the Hilbert cost without any assumption of separability. The formal Hilbert-space statements require only a real inner product space.
 
 ## Proof conventions
 

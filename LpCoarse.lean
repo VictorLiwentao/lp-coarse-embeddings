@@ -3,9 +3,12 @@ module
 public import LpCoarse.CenterConstruction
 public import LpCoarse.SignedApproximation
 public import LpCoarse.MixedIsometry
+public import LpCoarse.FunctionSharpness
+public import LpCoarse.DirectHilbert
+public import LpCoarse.HilbertSharpness
 
 /-!
-Theorem A and the sequence-space inequality in Theorem B of Wentao Li's *A sharp obstruction to coarse embeddings of
+Theorems A, B and C of Wentao Li's *A sharp obstruction to coarse embeddings of
 Lp into ℓp above two*.
 See LEAN.md for the scope of each result.
 -/

@@ -30,9 +30,11 @@ The right side records the oscillation of the map at arbitrarily small scales. T
 
 ## Lean verification
 
-**[Theorem A](LpCoarse.lean#L60) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
+**[Theorem A](LpCoarse.lean#L63) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
 
-[Theorem B(i)](LpCoarse.lean#L44) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. The function-space targets in Theorem B(ii) and the direct sums in Theorem C have written proofs.
+[Theorem B(i)](LpCoarse.lean#L47) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. [Theorem B(ii)](LpCoarse/FunctionBound.lean#L96) covers $L_q[0,1]$ for $1\le q<p$ with [sharpness](LpCoarse/FunctionSharpness.lean#L77).
+
+[Theorem C](LpCoarse/DirectSum.lean#L73) rules out coarse and uniform embeddings into the product with the maximum metric. The [sharp bound with a Hilbert summand](LpCoarse/HilbertSum.lean#L100) uses the $q$-sum norm. The distinction matters because equivalent norms preserve embeddability but can change the optimal constant.
 
 [Paper-to-Lean guide](LEAN.md) · [Axiom audit](Audit.lean)
 
@@ -55,6 +57,7 @@ The Python script checks the file hashes, finite calculations and PDF rebuild. T
 | [December 29 archive edition](https://github.com/VictorLiwentao/math/tree/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/lp-separation) | Earlier text, Gaussian alternative and related papers |
 | [December 29 standalone revision](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4/paper/paper.pdf) | Expanded proof, sign-array diagram, explicit width selection and comparison with Broadbent |
 | [December 29 edition with Lean links](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/f66cc80f51582068fedbbd7e0cd3ae4e7691daf8/paper/paper.pdf) | Checked lemmas and explicit hypotheses for Theorem A |
-| [December 29 edition with complete Theorem A](paper/paper.pdf) | [Verified proof](https://github.com/VictorLiwentao/lp-coarse-embeddings/commit/c8427f5de20dfaea79e116028899f2611cfa1314), sequence targets in Theorem B and the three constructions in Section 8 |
+| [December 29 edition with complete Theorem A](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/1d6f4ef4321e867c798fee3283016daa2876b6dc/paper/paper.pdf) | [Verified proof](https://github.com/VictorLiwentao/lp-coarse-embeddings/commit/c8427f5de20dfaea79e116028899f2611cfa1314), sequence targets in Theorem B and the three constructions in Section 8 |
+| [December 29, Theorems A–C](paper/paper.pdf) | [Function-space targets](LpCoarse/FunctionBound.lean), [direct sums](LpCoarse/DirectSum.lean) and [sharp Hilbert bound](LpCoarse/HilbertSum.lean) |
 
 Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument and drafted the manuscript. OpenAI Codex revised the exposition and checked the finite identities. OpenAI Codex agents developed the Lean formalization.
