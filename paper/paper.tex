@@ -740,14 +740,27 @@ a contradiction. The proof of Theorem~\ref{general} bypasses this
 subspace theorem. It uses only the test space $\XX$ and gives the
 coefficient one.
 
+\newcommand{\proofsrc}{\repo/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4}
+\Needspace{9\baselineskip}
+\medskip\noindent\textbf{Partial formalization.}
+The Lean 4 companion proves the
+\href{\proofsrc/LpCoarse/Arrays.lean\#L142}{fixed-size Walsh estimate},
+the sign-array geometry, finite-projection concentration and
+\href{\proofsrc/LpCoarse/Sharpness.lean\#L100}{sharpness}.
+The \href{\proofsrc/LpCoarse.lean\#L29}{reduction of Theorem~\ref{main}}
+uses three hypotheses supplied by the written argument. These are
+the signed approximation, compatible prefix centers with their
+estimates, and an isometry of $\ell_p(\ell_2)$ into $L_p[0,1]$.
+The \href{\proofsrc/LEAN.md}{proof guide} records their exact statements.
+
 \medskip\noindent\textbf{Contributions and provenance.}
 Wentao Li initiated the investigation. The
 \href{\prior}{earlier manuscript} credits Wentao Li and ChatGPT
 (OpenAI). ChatGPT developed the proof and drafted the paper.
-OpenAI Codex revised the exposition and checked the finite identities
+OpenAI Codex agents developed the Lean companion, revised the exposition and checked the finite identities
 in the \href{\repo}{accompanying repository}.
 
-\Needspace{11\baselineskip}
+\clearpage
 \phantomsection\addcontentsline{toc}{section}{References}
 \begin{thebibliography}{9}
 \small\setlength{\itemsep}{3pt}
