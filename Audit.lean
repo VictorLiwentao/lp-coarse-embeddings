@@ -184,3 +184,106 @@ import LpCoarse
 -- LpCoarse.lean
 #print axioms LpCoarse.mixed_of_estimates
 #print axioms LpCoarse.unitLp_of_estimates
+
+-- LpCoarse/Dyadic.lean
+#print axioms LpCoarse.Signed.scale
+#print axioms LpCoarse.Signed.scale_pos
+#print axioms LpCoarse.Signed.scale_next
+#print axioms LpCoarse.Signed.scale_mono
+#print axioms LpCoarse.Signed.geo
+#print axioms LpCoarse.Signed.geo_pos
+#print axioms LpCoarse.Signed.cutoff
+#print axioms LpCoarse.Signed.cutoff_sum
+#print axioms LpCoarse.Signed.kernel_sum
+-- LpCoarse/Hats.lean
+#print axioms LpCoarse.Signed.nodes
+#print axioms LpCoarse.Signed.hat
+#print axioms LpCoarse.Signed.hat_nonneg
+#print axioms LpCoarse.Signed.nodes_dist
+#print axioms LpCoarse.Signed.hat_off
+#print axioms LpCoarse.Signed.sum_hat
+#print axioms LpCoarse.Signed.hat_lip
+#print axioms LpCoarse.Signed.interp
+#print axioms LpCoarse.Signed.interp_lip
+#print axioms LpCoarse.Signed.flat
+#print axioms LpCoarse.Signed.flat_zero
+#print axioms LpCoarse.Signed.flat_close
+#print axioms LpCoarse.Signed.flat_lip
+#print axioms LpCoarse.Signed.interp_inner
+-- LpCoarse/Layer.lean
+#print axioms LpCoarse.Signed.tent
+#print axioms LpCoarse.Signed.kernel
+#print axioms LpCoarse.Signed.kernel_small
+#print axioms LpCoarse.Signed.kernel_large
+#print axioms LpCoarse.Signed.modulus
+#print axioms LpCoarse.Signed.Space
+#print axioms LpCoarse.Signed.unit
+#print axioms LpCoarse.Signed.unit_norm
+#print axioms LpCoarse.Signed.matrix
+#print axioms LpCoarse.Signed.node
+#print axioms LpCoarse.Signed.node_close
+#print axioms LpCoarse.Signed.nodes_close
+#print axioms LpCoarse.Signed.Layer
+#print axioms LpCoarse.Signed.layer_exists
+-- LpCoarse/ScaleSum.lean
+#print axioms LpCoarse.Signed.Model
+#print axioms LpCoarse.Signed.Direct
+#print axioms LpCoarse.Signed.direct_mem
+#print axioms LpCoarse.Signed.direct_norm
+#print axioms LpCoarse.Signed.direct_pair
+#print axioms LpCoarse.Signed.sum_abs_bound
+#print axioms LpCoarse.Signed.Layer.point
+#print axioms LpCoarse.Signed.Layer.point_zero
+#print axioms LpCoarse.Signed.Layer.limitScale
+#print axioms LpCoarse.Signed.Layer.limit_nonneg
+#print axioms LpCoarse.Signed.Layer.point_bound
+#print axioms LpCoarse.Signed.Layer.vector
+#print axioms LpCoarse.Signed.Layer.vector_zero
+#print axioms LpCoarse.Signed.Layer.constant
+#print axioms LpCoarse.Signed.Layer.constant_nonneg
+#print axioms LpCoarse.Signed.Layer.vector_lip
+#print axioms LpCoarse.Signed.Layer.point_error
+#print axioms LpCoarse.Signed.Layer.vector_error
+#print axioms LpCoarse.Signed.scalar_model
+-- LpCoarse/SequenceModel.lean
+#print axioms LpCoarse.Signed.holder_piece
+#print axioms LpCoarse.Signed.Model.squared_sum
+#print axioms LpCoarse.Signed.Model.seqVector
+#print axioms LpCoarse.Signed.Model.seq_lip
+#print axioms LpCoarse.Signed.Model.seq_error
+#print axioms LpCoarse.Signed.Model.lift
+-- LpCoarse/SignedApproximation.lean
+#print axioms LpCoarse.Signed.Model.Both
+#print axioms LpCoarse.Signed.Model.pick
+#print axioms LpCoarse.Signed.Model.cross
+#print axioms LpCoarse.Signed.Model.form
+#print axioms LpCoarse.Signed.Model.form_apply
+#print axioms LpCoarse.Signed.Model.form_symmetric
+#print axioms LpCoarse.Signed.Model.diagonal
+#print axioms LpCoarse.Signed.Model.bound
+#print axioms LpCoarse.Signed.Model.both
+#print axioms LpCoarse.Signed.Model.both_lip
+#print axioms LpCoarse.Signed.Model.approx
+#print axioms LpCoarse.scalar_signed
+#print axioms LpCoarse.sequence_signed
+
+#print axioms LpCoarse.GaussianModel.rowIsometry
+#print axioms LpCoarse.GaussianModel.jointIsometry
+#print axioms LpCoarse.GaussianModel.exists_source
+#print axioms LpCoarse.mixedLinearIsometry
+#print axioms LpCoarse.mixed_isometry
+
+#print axioms LpCoarse.Center.diagonal
+#print axioms LpCoarse.Center.tower
+#print axioms LpCoarse.Center.input_replace
+#print axioms LpCoarse.Center.cond_blend
+#print axioms LpCoarse.Center.Tower.mean_close
+#print axioms LpCoarse.Center.Tower.makeCenters
+#print axioms LpCoarse.centerEstimates
+#print axioms LpCoarse.blockEstimate
+
+#check LpCoarse.theoremA
+#print axioms LpCoarse.mixed_sequence_bound
+#print axioms LpCoarse.unitLp_sequence_bound
+#print axioms LpCoarse.theoremA
+#print axioms LpCoarse.mixed_sharpness

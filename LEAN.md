@@ -1,6 +1,10 @@
 # Lean 4 companion to the sign-array argument
 
-This is a partial formalization of Wentao Li’s [December 29 standalone manuscript](paper/paper.tex). Lean checks the sharpness example, the fixed-size Walsh comparison, the array geometry, the parameter choices, finite-projection concentration, the selection of widths and the final reduction. **The obstruction in Theorem A remains conditional in Lean.** The [paper](paper/paper.pdf) contains the written arguments for the outstanding steps.
+**[Theorem A](LpCoarse.lean#L60) is proved in Lean 4.** For every finite $p>2$ and every map from real $L_p[0,1]$ into $\ell_p$, the proof bounds the infimum on each exact sphere, rules out both kinds of embedding and exhibits a sharpness witness.
+
+[Theorem B(i)](LpCoarse.lean#L44) is also formalized for $q>2$ and $p>4-4/q$, including sharpness on both sources. The function-space targets in Theorem B(ii) and the direct sums in Theorem C have written proofs.
+
+The exponent in Lean is an extended nonnegative real. Since the real value of infinity is zero in mathlib, the strict inequality on the real value enforces finiteness. See [sharpness on the mixed space](LpCoarse.lean#L81) and [on the interval](LpCoarse/Sharpness.lean#L100).
 
 ## Build and inspect
 
@@ -12,7 +16,7 @@ lake build
 lake env lean Audit.lean
 ```
 
-The first command fetches precompiled mathlib artifacts. [Audit.lean](Audit.lean) requests the kernel axiom dependencies for the project declarations. Mathematical hypotheses are explicit arguments of the theorems. Inspect the statements in [LpCoarse.lean](LpCoarse.lean) alongside the axiom report. The absence of extra axioms does not discharge the hypotheses of a conditional result.
+The first command fetches precompiled mathlib artifacts. [Audit.lean](Audit.lean) requests the kernel axiom dependencies for the project declarations. The audit prints the full type of the main theorem. The only axioms used are propext, Classical.choice and Quot.sound.
 
 ## What Lean proves
 
@@ -31,15 +35,13 @@ All names below are in the `LpCoarse` namespace.
 | Successive coordinate blocks | [`select_widths`, `choose_blocks`, `successive_blocks`, `blocks_of_centers`](LpCoarse/Blocks.lean) | From the prefix-center estimates, Lean chooses compatible widths using iterated eventuality filters, controls the tails, sums over finite coordinate sets and passes to the full sequence norm. |
 | Forcing and contradiction | [`forced`, `obstruction_of_estimates`, `diagonal_gap`](LpCoarse/Forcing.lean) | The signed comparison, the centered moment estimate and $p>4-4/q$ give the obstruction under the stated analytic inputs. Lean proves the strict exponent gap for $q=p>2$. |
 
-## Remaining inputs to Theorem A
+## How the three inputs are obtained
 
-[`mixed_of_estimates`](LpCoarse.lean) takes two analytic hypotheses on the mixed sequence space. [`unitLp_of_estimates`](LpCoarse.lean) also takes the isometry in item 3 and applies the prefix-center estimates to the restricted map. Its conclusion includes the bound at each exact distance and both nonembedding claims.
+The [conditional reduction](LpCoarse.lean#L31) isolates each step. All three inputs are constructed in the proof of [Theorem A](LpCoarse.lean#L60).
 
-1. [`SignedApproximation`](LpCoarse/Forcing.lean) requires a Hilbert-valued representation of the target at every relative tolerance, with a bounded signed quadratic form and the centered difference bound from Section 2. Construction of the scalar approximation and passage to the sequence space remain open in Lean.
-2. [`CenterEstimates`](LpCoarse/Blocks.lean) asks for width subsequences and prefix centers with prescribed endpoints, a finite range over each fixed prefix, bounded increments and a uniform eventual bound on each finite projection. The reduction takes these data as input. Separately, [`projected_future`](LpCoarse/Conditional.lean) establishes the required type of projection bound given bounded images, sufficiently large future widths, prefix invariance and an estimate on the conditional averages. Constructing the centers by simultaneous subsequences, bounding their increments and identifying the iterated conditional means with those centers remain open in Lean.
-3. An isometry $\ell_p(\ell_2)\to L_p[0,1]$ is an explicit parameter. The disjoint-interval Gaussian construction in Section 1 is outside this development.
-
-The function-space target case of Theorem B and the direct-sum targets of Theorem C are outside this formalization.
+1. **The signed model.** [Hats](LpCoarse/Hats.lean) and [one annulus](LpCoarse/Layer.lean) interpolate coordinate vectors and translated kernel samples on a common mesh. [Dyadic scales](LpCoarse/Dyadic.lean) and [summation](LpCoarse/ScaleSum.lean) give relative error at every distance. [Hölder's inequality](LpCoarse/SequenceModel.lean) controls the lift to sequences. The [symmetric cross form](LpCoarse/SignedApproximation.lean#L83) produces the signed approximation for every $q>2$.
+2. **Centers for every prefix.** [A diagonal limit](LpCoarse/CenterLimit.lean) is chosen simultaneously for all previous widths and signs at each stage of the [backward construction](LpCoarse/CenterTower.lean). The widths are part of the state. [Replacing a column](LpCoarse/CenterGeometry.lean) gives uniform increments. [Swapping independent columns](LpCoarse/CenterMeans.lean) and [integrating the suffix](LpCoarse/CenterSuffix.lean) identify the finite averages. The [projection estimate](LpCoarse/CenterConditional.lean) and [assembly](LpCoarse/CenterConstruction.lean#L81) give the required estimates before the final widths are selected.
+3. **The source isometry.** [Gaussian rows](LpCoarse/GaussianRows.lean) give a real linear isometry from each Hilbert row into a function space. An independent geometric row index joins them with the correct weights. A [measure-preserving map](LpCoarse/MixedIsometry.lean#L178) realizes that law on the unit interval. Pullback preserves the norm. This realizes the same row construction as Section 1 without a choice of explicit interval endpoints.
 
 ## Proof conventions
 
