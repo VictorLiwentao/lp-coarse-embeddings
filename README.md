@@ -54,6 +54,7 @@ The Python script checks the file hashes, finite calculations and PDF rebuild. T
 | [December 25 draft](https://github.com/VictorLiwentao/math/blob/03b13befa4c88fd19394358d61105d89391989ea/docs/research-notes/lp-separation/paper.pdf) | Sign-array argument and sharp separation bound |
 | [December 29 archive edition](https://github.com/VictorLiwentao/math/tree/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/lp-separation) | Earlier text, Gaussian alternative and related papers |
 | [December 29 standalone revision](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4/paper/paper.pdf) | Expanded proof, sign-array diagram, explicit width selection and comparison with Broadbent |
-| [December 29 edition with Lean links](paper/paper.pdf) | Checked lemmas and explicit hypotheses for Theorem A |
+| [December 29 edition with Lean links](https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/f66cc80f51582068fedbbd7e0cd3ae4e7691daf8/paper/paper.pdf) | Checked lemmas and explicit hypotheses for Theorem A |
+| [December 29 edition with complete Theorem A](paper/paper.pdf) | [Verified proof](https://github.com/VictorLiwentao/lp-coarse-embeddings/commit/c8427f5de20dfaea79e116028899f2611cfa1314), sequence targets in Theorem B and the three constructions in Section 8 |
 
 Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument and drafted the manuscript. OpenAI Codex revised the exposition and checked the finite identities. OpenAI Codex agents developed the Lean formalization.

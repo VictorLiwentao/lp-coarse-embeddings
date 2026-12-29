@@ -577,7 +577,14 @@ tends to $P_M f_i$ by \eqref{recursion}. At each step only finite
 averages over the earlier signs and finitely many output coordinates
 must pass through the limit. This proves \eqref{future}.
 
-\subsection{Choosing one finite array}\label{choose}
+\subsection{Choosing one finite array}
+It would be circular to start by fixing all the projections.
+The cutoff $M_i$ has to control the tail of every value of $f_i$,
+and its choice depends on the width $m_i$. Conversely the projection
+estimate for $M_i$ requires control of widths that have not yet been
+chosen. We alternate the two choices. The small loss $\eta/k$ at
+each stage pays for replacing a limiting assertion by a finite one.
+\label{choose}
 \begin{proof}[Proof of Proposition~\ref{block}]
 Put $z=f_0$. Choose $M_0$ so that $\norm{(I-P_{M_0})z}_q\le\eta$.
 As soon as $m_1,\ldots,m_i$ are fixed, choose $M_i>M_{i-1}$ with
@@ -740,25 +747,83 @@ a contradiction. The proof of Theorem~\ref{general} bypasses this
 subspace theorem. It uses only the test space $\XX$ and gives the
 coefficient one.
 
-\newcommand{\proofsrc}{\repo/blob/e7955592c75bad29c04f7d3cee38cabc96abb7f4}
-\Needspace{9\baselineskip}
-\medskip\noindent\textbf{Partial formalization.}
-The Lean 4 companion proves the
-\href{\proofsrc/LpCoarse/Arrays.lean\#L142}{fixed-size Walsh estimate},
-the sign-array geometry, finite-projection concentration and
-\href{\proofsrc/LpCoarse/Sharpness.lean\#L100}{sharpness}.
-The \href{\proofsrc/LpCoarse.lean\#L29}{reduction of Theorem~\ref{main}}
-uses three hypotheses supplied by the written argument. These are
-the signed approximation, compatible prefix centers with their
-estimates, and an isometry of $\ell_p(\ell_2)$ into $L_p[0,1]$.
-The \href{\proofsrc/LEAN.md}{proof guide} records their exact statements.
+\newcommand{\proofsrc}{\repo/blob/c8427f5de20dfaea79e116028899f2611cfa1314}
+\newcommand{\Leanref}[3]{\href{\proofsrc/LpCoarse/#1.lean\#L#2}{\texttt{#3}}}
+\section{Formal verification}\label{formal}
+The Lean~4 proof establishes Theorem~\ref{main} and part~(1) of
+Theorem~\ref{general}, including sharpness on both sources.
+The input in Theorem~\ref{main} is an arbitrary map on the real
+Lebesgue space on $[0,1]$. The infimum is taken over pairs at distance
+\emph{equal} to $t$. All extrema take values in $[0,\infty]$, so
+the statement includes maps of infinite oscillation.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Proof step & Lean declaration\\
+\midrule
+Isometry of the test space & \Leanref{MixedIsometry}{197}{mixed\_isometry}\\
+Signed approximation on $\ell_q$ & \Leanref{SignedApproximation}{83}{sequence\_signed}\\
+Prescribed flip counts & \Leanref{Arrays}{142}{fixedSizeWalsh}\\
+Exact distance after row negation & \Leanref{Geometry}{141}{far\_distance}\\
+Conditional mean for a fixed projection & \Leanref{CenterConditional}{44}{mean\_close}\\
+Compatible centers & \Leanref{CenterConstruction}{81}{centerEstimates}\\
+Projection blocks & \Leanref{CenterConstruction}{98}{blockEstimate}\\
+Theorem~\ref{general}(1), mixed source &
+\href{\proofsrc/LpCoarse.lean\#L44}{\texttt{mixed\_sequence\_bound}}\\
+Theorem~\ref{general}(1), interval source &
+\href{\proofsrc/LpCoarse.lean\#L52}{\texttt{unitLp\_sequence\_bound}}\\
+Theorem~\ref{main}, including sharpness &
+\href{\proofsrc/LpCoarse.lean\#L60}{\texttt{LpCoarse.theoremA}}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Three choices in the formal proof}
+\emph{The Gaussian model.}
+A geometric random index $I$ selects a row, independently of a
+standard Gaussian sequence $(G_j)$. With $\pi_i=\Pr(I=i)$
+the image of a finite array is
+$\pi_I^{-1/p}\gamma_p^{-1}\sum_j x_{Ij}G_j$.
+Conditioning on $I=i$ contributes precisely $\norm{x_i}_2^p$
+to the $p$th moment after multiplication by $\pi_i$.
+A measure-preserving map from the unit interval realizes the joint
+law, giving the isometry used in Section~\ref{smaller}.
+
+\emph{The indefinite form.}
+The infinite matrix in Section~\ref{quadratic} can be avoided.
+Interpolate both the coordinate vectors and the translates of
+the finitely supported sequence of kernel samples. The inner
+product of the two interpolants is then the sum over $i,j$ in the
+proof of Lemma~\ref{quad}. A symmetric cross form on their direct
+sum implements the signed comparison. The two interpolants need
+the same mesh, though their Lipschitz constants may differ.
+
+\emph{The order of the limits.}
+The construction of the centers records a column as a pair consisting
+of its width and its signs. The set of all such pairs is countable.
+Thus a subsequence chosen in \eqref{recursion} works simultaneously
+for every earlier prefix. In the forward choice of widths the proof
+uses only finitely many of those prefixes at a time. This distinction
+is what permits a single choice of widths to satisfy all the
+projection estimates in \eqref{invariant}.
+
+\subsection{Scope and replay}
+Theorem~\ref{general}(2) and Theorem~\ref{extra} are written arguments.
+The sequence target in the formal proof is essential to the choice
+of finite projections. The \href{\proofsrc/LEAN.md}{proof guide}
+records the parameter choices and links the two sharpness examples.
+At \href{\repo/tree/c8427f5de20dfaea79e116028899f2611cfa1314}{revision
+\texttt{c8427f5}}, run \texttt{lake exe cache get},
+\texttt{lake build} and \texttt{lake env lean Audit.lean}
+with Lean~4.35.0. The last command prints Theorem~\ref{main}
+and the axiom dependencies of the audited declarations.
 
 \medskip\noindent\textbf{Contributions and provenance.}
-Wentao Li initiated the investigation. The
-\href{\prior}{earlier manuscript} credits Wentao Li and ChatGPT
-(OpenAI). ChatGPT developed the proof and drafted the paper.
-OpenAI Codex agents developed the Lean companion, revised the exposition and checked the finite identities
-in the \href{\repo}{accompanying repository}.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
+the argument and drafted the \href{\prior}{original manuscript}.
+OpenAI Codex agents formalized the sequence-target results in Lean~4,
+checked the finite identities and revised the paper.
 
 \clearpage
 \phantomsection\addcontentsline{toc}{section}{References}
