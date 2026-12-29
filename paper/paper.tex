@@ -747,11 +747,11 @@ a contradiction. The proof of Theorem~\ref{general} bypasses this
 subspace theorem. It uses only the test space $\XX$ and gives the
 coefficient one.
 
-\newcommand{\proofsrc}{\repo/blob/c8427f5de20dfaea79e116028899f2611cfa1314}
+\newcommand{\proofsrc}{\repo/blob/f1a25563b4f65bed3e9ab683345754f386030256}
 \newcommand{\Leanref}[3]{\href{\proofsrc/LpCoarse/#1.lean\#L#2}{\texttt{#3}}}
 \section{Formal verification}\label{formal}
-The Lean~4 proof establishes Theorem~\ref{main} and part~(1) of
-Theorem~\ref{general}, including sharpness on both sources.
+The Lean~4 development proves Theorems~\ref{main}--\ref{extra},
+including the sharpness assertions on both sources.
 The input in Theorem~\ref{main} is an arbitrary map on the real
 Lebesgue space on $[0,1]$. The infimum is taken over pairs at distance
 \emph{equal} to $t$. All extrema take values in $[0,\infty]$, so
@@ -770,11 +770,18 @@ Conditional mean for a fixed projection & \Leanref{CenterConditional}{44}{mean\_
 Compatible centers & \Leanref{CenterConstruction}{81}{centerEstimates}\\
 Projection blocks & \Leanref{CenterConstruction}{98}{blockEstimate}\\
 Theorem~\ref{general}(1), mixed source &
-\href{\proofsrc/LpCoarse.lean\#L44}{\texttt{mixed\_sequence\_bound}}\\
+\href{\proofsrc/LpCoarse.lean\#L47}{\texttt{mixed\_sequence\_bound}}\\
 Theorem~\ref{general}(1), interval source &
-\href{\proofsrc/LpCoarse.lean\#L52}{\texttt{unitLp\_sequence\_bound}}\\
+\href{\proofsrc/LpCoarse.lean\#L55}{\texttt{unitLp\_sequence\_bound}}\\
 Theorem~\ref{main}, including sharpness &
-\href{\proofsrc/LpCoarse.lean\#L60}{\texttt{LpCoarse.theoremA}}\\
+\href{\proofsrc/LpCoarse.lean\#L63}{\texttt{LpCoarse.theoremA}}\\
+Theorem~\ref{general}(2), mixed and interval &
+\Leanref{FunctionBound}{88}{mixed\_function\_bound}, \Leanref{FunctionBound}{96}{unitLp\_function\_bound}\\
+Function-space sharpness & \Leanref{FunctionSharpness}{77}{unitLp\_function\_sharpness}\\
+Theorem~\ref{extra}, product target & \Leanref{DirectSum}{73}{unitLp\_directSum}\\
+The special case $\ell_p\oplus\ell_2$ & \Leanref{DirectHilbert}{44}{unitLp\_seqTwo}\\
+Theorem~\ref{extra}, Hilbert $q$-sum & \Leanref{HilbertSum}{100}{unitLp\_hilbert\_bound}\\
+Hilbert $q$-sum sharpness & \Leanref{HilbertSharpness}{57}{unitLp\_hilbert\_sharpness}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -808,13 +815,27 @@ uses only finitely many of those prefixes at a time. This distinction
 is what permits a single choice of widths to satisfy all the
 projection estimates in \eqref{invariant}.
 
-\subsection{Scope and replay}
-Theorem~\ref{general}(2) and Theorem~\ref{extra} are written arguments.
-The sequence target in the formal proof is essential to the choice
-of finite projections. The \href{\proofsrc/LEAN.md}{proof guide}
-records the parameter choices and links the two sharpness examples.
-At \href{\repo/tree/c8427f5de20dfaea79e116028899f2611cfa1314}{revision
-\texttt{c8427f5}}, run \texttt{lake exe cache get},
+\subsection{Two product metrics}
+The two conclusions of Theorem~\ref{extra} require different metric
+information. For nonembedding the formal proof uses the maximum metric.
+A positive lower bound for that metric forces a positive lower bound
+on the \emph{sum} of the two power costs, even when the component
+giving the maximum changes with the pair. The
+\Leanref{CommonObstruction}{35}{common} estimate tests the two costs
+on exactly the same pairs. Selecting a favorable pair separately for
+each component would leave a gap in the argument.
+
+For the sharp constant, equivalence of norms would lose information.
+Here Lean takes the $q$-sum from the start. On the finite image of a
+test, \Leanref{GaussianKernel}{77}{gaussian\_vectors} realizes the
+Gaussian kernel by unit vectors using a matrix square root. This
+avoids any countability condition on the Hilbert summand.
+The \href{\proofsrc/LEAN.md}{proof guide} gives the corresponding
+declarations for each source and both sharpness constructions.
+
+\paragraph{Replay.}
+At \href{\repo/tree/f1a25563b4f65bed3e9ab683345754f386030256}{revision
+\texttt{f1a2556}}, run \texttt{lake exe cache get},
 \texttt{lake build} and \texttt{lake env lean Audit.lean}
 with Lean~4.35.0. The last command prints Theorem~\ref{main}
 and the axiom dependencies of the audited declarations.
@@ -822,7 +843,7 @@ and the axiom dependencies of the audited declarations.
 \medskip\noindent\textbf{Contributions and provenance.}
 Wentao Li initiated the investigation. ChatGPT (OpenAI) developed
 the argument and drafted the \href{\prior}{original manuscript}.
-OpenAI Codex agents formalized the sequence-target results in Lean~4,
+OpenAI Codex agents formalized Theorems A--C in Lean~4,
 checked the finite identities and revised the paper.
 
 \clearpage
