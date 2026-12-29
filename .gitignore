@@ -7,3 +7,9 @@ __pycache__/
 *.synctex.gz
 *.toc
 .DS_Store
+
+# Lean project build products
+/.lake/
+*.olean
+*.ilean
+*.olean.*

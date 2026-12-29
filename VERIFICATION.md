@@ -21,6 +21,12 @@
 - [Albiac and Baudier, Question 6.4](https://arxiv.org/pdf/1206.3774v2#page=24) concerns $2<p<q$. For $2<p<4$ this argument covers $q<4/(4-p)$ and gives no conclusion at or beyond the threshold. It covers every finite $q>p$ for $p\ge4$.
 - The [Gaussian subspace paper](https://github.com/VictorLiwentao/math/blob/415f0943db712f538914619116619e05c3237cab/docs/research-notes/uniform-rigidity/paper.pdf) gives a different implication. Section 7 explains how to deduce nonembeddability from it. The sign-array proof is independent of that paper.
 
+## Lean verification
+
+**Partial formalization.** Lean checks the [sharpness example](LpCoarse/Sharpness.lean), the [fixed-size Walsh estimate](LpCoarse/Arrays.lean), the array geometry, concentration, and the successive-block argument with hypotheses on the centers. The [reduction of Theorem A](LpCoarse.lean) still takes the signed approximation, compatible center estimates and an isometric embedding as inputs.
+
+[Paper-to-Lean guide and remaining hypotheses](LEAN.md) · [Axiom audit](Audit.lean)
+
 ## Finite checks
 
 [geometry.py](checks/geometry.py) makes 4,284 exact comparisons of the row-distance formula at three even exponents and 4,896 checks of the dyadic interpolation identity and its error bound. It includes the widths from Figure 1. The interpolation tests use rational coordinates and integer exponents.
@@ -40,4 +46,4 @@ This verifies [SHA256SUMS](SHA256SUMS), runs the finite checks, compares their [
 - `python3 verify.py --checks-only` checks the files and finite computations without TeX.
 - `python3 verify.py --build local.pdf` builds a separate PDF at a new path for comparison.
 
-The scripts do not check the general theorem in a proof assistant.
+See [the Lean guide](LEAN.md) for the separate proof build and dependency checks.

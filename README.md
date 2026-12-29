@@ -2,7 +2,7 @@
 
 Wentao Li · December 29, 2026
 
-[**Paper**](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Proof guide and checks](VERIFICATION.md) · [BibTeX](citation.bib) · [Versions](#versions)
+[**Paper**](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [**Lean coverage**](LEAN.md) · [Proof guide and checks](VERIFICATION.md) · [BibTeX](citation.bib) · [Versions](#versions)
 
 **Can $L_p[0,1]$ embed coarsely into $\ell_p$ when $p>2$?** Theorem A gives a negative answer to [Albiac and Baudier, Question 6.5](https://arxiv.org/pdf/1206.3774v2#page=24) and [Baudier and Lancien, Problem 24](https://arxiv.org/pdf/2512.00817v1#page=222).
 
@@ -28,13 +28,22 @@ The right side records the oscillation of the map at arbitrarily small scales. T
 
 **Related work.** [Jim Broadbent, Theorem 1](https://hexagonmath.org/2612.09355v1) also rules out the coarse embedding. He obtains a factor of two for bornologous maps from $\ell_p(\ell_r)$ for every $1\le r<p$. [Theorem B](paper/paper.pdf#page=2) gives the sharp factor one when $r=2$ and extends to a range of target exponents. The [proof guide](VERIFICATION.md) spells out the range.
 
+## Lean verification
+
+**Partial formalization.** Lean checks the [sharpness example](LpCoarse/Sharpness.lean), the [fixed-size Walsh estimate](LpCoarse/Arrays.lean), the array geometry, concentration, and the successive-block argument with hypotheses on the centers. The [reduction of Theorem A](LpCoarse.lean) still takes the signed approximation, compatible center estimates and an isometric embedding as inputs.
+
+[Paper-to-Lean guide and remaining hypotheses](LEAN.md) · [Axiom audit](Audit.lean)
+
 ## Reproduce
 
 ```sh
 python3 verify.py
+lake exe cache get
+lake build
+lake env lean Audit.lean
 ```
 
-The verifier checks file hashes, runs exact finite tests and rebuilds the PDF in a temporary directory. The general theorems have written proofs. This repository contains no Lean formalization.
+The Python script checks the file hashes, finite calculations and PDF rebuild. The Lake commands use the pinned Lean 4.35.0 and mathlib dependencies to build the formalization and print the axiom report.
 
 ## Versions
 
@@ -44,4 +53,4 @@ The verifier checks file hashes, runs exact finite tests and rebuilds the PDF in
 | [December 29 archive edition](https://github.com/VictorLiwentao/math/tree/804a07995a7abb056bd653d0f52bec2808c969b2/docs/research-notes/lp-separation) | Earlier text, Gaussian alternative and related papers |
 | [December 29 standalone revision](paper/paper.pdf) | Expanded proof, sign-array diagram, explicit width selection and comparison with Broadbent |
 
-Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument and drafted the manuscript. OpenAI Codex revised the exposition and checked the finite identities.
+Wentao Li initiated the investigation. ChatGPT (OpenAI) developed the argument and drafted the manuscript. OpenAI Codex revised the exposition and checked the finite identities. OpenAI Codex agents developed the Lean formalization.
