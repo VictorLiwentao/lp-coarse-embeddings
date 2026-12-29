@@ -1,0 +1,5 @@
+4284 fixed-distance row comparisons
+4896 signed interpolation and annulus comparisons
+30948 one-entry character tests by direct enumeration
+126056 array multiplier tests by per-entry subset sizes
+Direct signed comparison = Walsh sum = 22529/512

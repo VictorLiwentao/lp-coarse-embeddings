@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript. See citation.bib for BibTeX."
+title: "A sharp obstruction to coarse embeddings of Lₚ into ℓₚ above two"
+authors:
+  - family-names: Li
+    given-names: Wentao
+  - name: "ChatGPT (OpenAI)"
+repository-code: "https://github.com/VictorLiwentao/lp-coarse-embeddings"
+license: Apache-2.0
+abstract: "For p greater than two the exact compression of any map from Lp to ell-p is bounded by its small-scale oscillation, with optimal constant one."
+keywords: ["Banach spaces", "nonlinear geometry", "coarse embeddings", "separation ratios"]
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: Li
+      given-names: Wentao
+  title: "A sharp obstruction to coarse embeddings of Lₚ into ℓₚ above two"
+  year: 2026
+  date-released: "2026-12-29"
+  url: "https://github.com/VictorLiwentao/lp-coarse-embeddings/blob/main/paper/paper.pdf"
+  notes: "First draft December 25, 2026. Revised December 29, 2026. See the manuscript for AI contributions."
